@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0b1c24" />
+  <title>سيد وياسمين — وعد القلب</title>
+  <link rel="icon" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="c"></canvas>
+
+    <section id="screen-boot" class="screen on">
+      <div class="boot-orb"></div>
+      <img class="boot-logo" src="assets/logo.png" alt="" />
+      <h1 class="boot-title">سيد وياسمين</h1>
+      <p class="boot-sub">وعد القلب</p>
+      <div class="loader"><i></i></div>
+      <p id="boot-msg" class="boot-sub" style="letter-spacing:0;opacity:.75;margin-top:18px">جاري الفتح…</p>
+    </section>
+
+    <section id="screen-home" class="screen">
+      <div class="home-bg"></div>
+      <div class="home-veil"></div>
+      <header class="home-head">
+        <img src="assets/logo.png" alt="" class="home-logo" />
+        <div>
+          <h1>سيد وياسمين</h1>
+          <p>مغامرة حب تعاونية — أكثر من ١٠٠ مرحلة</p>
+        </div>
+      </header>
+      <div class="cast">
+        <figure class="cast-card sayed">
+          <img src="assets/sayed.png" alt="سيد" />
+          <figcaption>سيد</figcaption>
+        </figure>
+        <div class="cast-heart">❤</div>
+        <figure class="cast-card yasmin">
+          <img src="assets/yasmin.png" alt="ياسمين" />
+          <figcaption>ياسمين</figcaption>
+        </figure>
+      </div>
+      <p class="letter">زي It Takes Two وPepelo: كل واحد له قدرة، وتشوفوا بعض أونلاين، والألغاز ما بتتحلّش غير سوا.</p>
+      <div class="home-actions">
+        <button class="btn gold" id="btn-create">أنشئ غرفة لينا</button>
+        <button class="btn glass" id="btn-join">ادخل بكود الغرفة</button>
+        <button class="btn ghost" id="btn-solo">تمرين لوحدي (الشخصيتين)</button>
+      </div>
+    </section>
+
+    <section id="screen-lobby" class="screen">
+      <div class="panel lobby-panel">
+        <button class="back" id="lobby-back">رجوع</button>
+        <h2>غرفتكم</h2>
+        <p class="muted" id="lobby-hint">ابعتي الكود أو الرابط، وخلي الصفحة دي مفتوحة.</p>
+        <div class="code-box">
+          <span id="room-code">••••</span>
+          <button class="mini" id="btn-copy">نسخ</button>
+          <button class="mini" id="btn-share">مشاركة</button>
+        </div>
+        <canvas id="qr" width="168" height="168"></canvas>
+        <div class="lobby-players" id="lobby-players"></div>
+        <div class="lobby-row">
+          <button class="btn glass sm" id="btn-swap">تبديل الشخصيات</button>
+          <button class="btn gold" id="btn-ready">أنا جاهز</button>
+        </div>
+        <p class="tiny" id="lobby-status">في انتظار الشريك…</p>
+      </div>
+    </section>
+
+    <section id="screen-join" class="screen">
+      <div class="panel">
+        <button class="back" id="join-back">رجوع</button>
+        <h2>ادخل الغرفة</h2>
+        <p class="muted">اكتبي كود الأربع أرقام</p>
+        <input id="join-code" inputmode="numeric" maxlength="4" placeholder="٠٠٠٠" autocomplete="off" />
+        <div class="who">
+          <button class="who-btn" data-role="sayed">ألعب سيد</button>
+          <button class="who-btn on" data-role="yasmin">ألعب ياسمين</button>
+        </div>
+        <button class="btn gold" id="btn-do-join">دخول</button>
+        <p class="tiny" id="join-status">الكود يتغيّر كل مرة سيد يعمل غرفة جديدة</p>
+      </div>
+    </section>
+
+    <section id="screen-story" class="screen">
+      <div class="story-card">
+        <div class="story-world" id="story-world">🌸</div>
+        <h2 id="story-title">حديقة الوعد</h2>
+        <p id="story-text"></p>
+        <button class="btn gold" id="btn-story-go">يلا نبدأ</button>
+      </div>
+    </section>
+
+    <section id="screen-map" class="screen">
+      <div class="map-head">
+        <button class="back" id="map-back">القائمة</button>
+        <h2>خريطة الرحلة</h2>
+        <div class="hearts-count">❤ <span id="hearts-num">0</span></div>
+      </div>
+      <div class="map-scroll" id="map-scroll"></div>
+    </section>
+
+    <div id="toasts"></div>
+
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-chip you" id="hud-you">أنت سيد — القوة</div>
+        <div class="hud-chip" id="hud-level">المرحلة ١</div>
+        <div class="hud-chip love" id="hud-hearts">❤ 0</div>
+        <div class="hud-chip" id="hud-world">حديقة الوعد</div>
+      </div>
+      <div class="hud-hint" id="hud-hint"></div>
+      <div class="names" id="name-tags"></div>
+      <div class="emotes" id="emotes">
+        <button data-e="❤">❤</button>
+        <button data-e="👋">👋</button>
+        <button data-e="🔥">يلا</button>
+        <button data-e="⏳">استني</button>
+        <button data-e="👉">هنا</button>
+        <button data-e="😂">هه</button>
+      </div>
+      <div class="quick-chat" id="quick-chat">
+        <button data-c="استني عليا!">استني</button>
+        <button data-c="يلا بسرعة!">يلا</button>
+        <button data-c="اضغط الزر">الزر</button>
+        <button data-c="أحبك">أحبك</button>
+      </div>
+      <div id="bubbles"></div>
+      <div class="hud-tools">
+        <button id="btn-restart" title="إعادة">↺</button>
+        <button id="btn-map" title="الخريطة">▣</button>
+        <button id="btn-hint" title="تلميح">?</button>
+      </div>
+      <div id="joy-zone">
+        <div id="stick"><i></i></div>
+      </div>
+      <div id="btns">
+        <button id="btn-skill"><span>⚒</span><small>قدرة</small></button>
+        <button id="btn-act"><span>✦</span><small>تفاعل</small></button>
+        <button id="btn-jump"><span>↑</span><small>قفز</small></button>
+      </div>
+      <div id="solo-switch" class="hidden">
+        <button id="btn-switch">تبديل الشخصية</button>
+      </div>
+      <div id="win-banner" class="hidden">
+        <div class="win-inner">
+          <div class="win-heart">❤</div>
+          <h3>نجحنا سوا!</h3>
+          <p id="win-msg">المرحلة الجاية جاهزة</p>
+          <button class="btn gold" id="btn-next">المرحلة التالية</button>
+        </div>
+      </div>
+      <div id="finale" class="hidden">
+        <div class="finale-inner">
+          <img src="assets/logo.png" alt="" />
+          <h2>وعد القلب اكتمل</h2>
+          <p>سيد وياسمين وصلوا لنهاية الرحلة… بس الحب لسه بيبدأ.</p>
+          <p class="dedicate">هدية من سيد لياسمين</p>
+          <button class="btn gold" id="btn-replay">نرجع نلعب من الأول</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="wait-peer" class="hidden overlay">
+      <div class="panel">
+        <h3>الشريك خرج</h3>
+        <p>نستنى يرجع بنفس الكود</p>
+        <div class="code-box"><span id="wait-code"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/vendor/peerjs.min.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/net.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    setTimeout(function () {
+      if (window.__gameReady) return;
+      var boot = document.getElementById('screen-boot');
+      var home = document.getElementById('screen-home');
+      if (boot) boot.classList.remove('on');
+      if (home) home.classList.add('on');
+    }, 1500);
+  </script>
+</body>
+</html>
